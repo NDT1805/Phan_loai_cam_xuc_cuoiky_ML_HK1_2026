@@ -1,0 +1,11 @@
+# Môi trường ảo: dựng lại bằng requirements.txt
+.venv/
+
+# File tạm Python tự sinh
+__pycache__/
+*.pyc
+
+# Cài đặt riêng của máy
+.vscode/
+desktop.ini
+Thumbs.db
