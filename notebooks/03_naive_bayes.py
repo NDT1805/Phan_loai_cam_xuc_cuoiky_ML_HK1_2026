@@ -19,7 +19,7 @@ pd.set_option("display.max_columns", None)
 THU_MUC_NB = RESULTS / "naive_bayes"
 THU_MUC_NB.mkdir(parents=True, exist_ok=True)
 
-print("===== PHẦN 3 – BƯỚC 1: VÍ DỤ ĐỂ ĐỐI CHIẾU  =====")
+print("===== PHẦN 3 – BƯỚC 1: VÍ DỤ ĐỂ ĐỐI CHIẾU =====")
 cau_vd = ["dạy hay", "dạy rất hay", "dạy chán", "phòng nóng chán"]
 nhan_vd = [2, 2, 0, 0]
 bo_dem_vd = tao_bo_dem("dem", ngram=(1, 1), min_df=1)
@@ -82,6 +82,19 @@ bang_cx.to_csv(THU_MUC_NB / "bang4_chon_cau_hinh_cam_xuc.csv", index=False, enco
 tot_nhat_cx = bang_cx.iloc[0]
 print("-> Chọn:", tot_nhat_cx[["biểu diễn", "prior", "alpha"]].to_dict())
 
+# Bảng 6: lưới prior × alpha (biểu diễn đếm) để tách tác động của từng yếu tố
+luoi = bang_cx[bang_cx["biểu diễn"] == "đếm"].pivot(index="alpha", columns="prior", values=["macro_f1", "F1 trung tính"])
+print("\nLưới prior × alpha (biểu diễn đếm):")
+print(luoi)
+luoi.to_csv(THU_MUC_NB / "bang6_luoi_prior_alpha_cam_xuc.csv", encoding="utf-8-sig")
+
+# Vì sao alpha lớn làm hại lớp nhỏ: tỷ lệ "đếm giả" alpha*|V| trong mẫu số của từng lớp
+so_tu_vung = X_train.shape[1]
+print(f"\nPhần đếm giả alpha × |V| (|V| = {so_tu_vung}) chiếm bao nhiêu trong mẫu số của mỗi lớp:")
+for ma, N in zip(nb_tu_viet.classes_, nb_tu_viet.dem_tu_.sum(axis=1)):
+    ty_le = [a * so_tu_vung / (N + a * so_tu_vung) * 100 for a in [0.5, 1.0, 2.0]]
+    print(f"  {TEN_CAM_XUC[ma]:<10}: {int(N):>6} lượt từ; alpha 0.5 / 1 / 2 -> {ty_le[0]:.1f}% / {ty_le[1]:.1f}% / {ty_le[2]:.1f}%")
+
 print("\n===== PHẦN 3 – BƯỚC 5: CHỌN CẤU HÌNH TRÊN VALIDATION (HẠNG MỤC) =====")
 bang_hm = thu_cau_hinh("topic", TEN_HANG_MUC)
 print(bang_hm.head(6).to_string(index=False))
@@ -125,10 +138,12 @@ plt.tight_layout()
 plt.savefig(THU_MUC_NB / "hinh5_ma_tran_nham_lan_nb.png", dpi=150)
 plt.close()
 
-# Từ đặc trưng: log P(từ | lớp) cao hơn hẳn so với trung bình các lớp còn lại
+# Từ đặc trưng: log P(từ | lớp) cao hơn hẳn trung bình các lớp còn lại (chỉ xét cụm gặp >= 5 lần trong lớp)
 tu_vung_cx = bd_cx.get_feature_names_out()
 log_lk = mh_cx.log_likelihood_
-print("\nTừ đặc trưng nhất của mỗi lớp cảm xúc:")
+print("\nTừ đặc trưng nhất của mỗi lớp cảm xúc (số lần gặp trong lớp):")
 for j, ma in enumerate(mh_cx.classes_):
     chenh = log_lk[j] - np.delete(log_lk, j, axis=0).mean(axis=0)
-    print(f"  {TEN_CAM_XUC[ma]:<10}: {', '.join(tu_vung_cx[np.argsort(chenh)[::-1][:10]])}")
+    chenh = np.where(mh_cx.dem_tu_[j] >= 5, chenh, -np.inf)   # bỏ cụm quá hiếm, dễ là nhiễu
+    top = np.argsort(-chenh, kind="stable")[:10]
+    print(f"  {TEN_CAM_XUC[ma]:<10}: {', '.join(f'{tu_vung_cx[t]} ({int(mh_cx.dem_tu_[j][t])})' for t in top)}")

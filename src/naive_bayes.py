@@ -6,6 +6,8 @@ class NaiveBayesTuViet:
     """Naive Bayes đa thức (Multinomial) tự viết bằng NumPy, làm mượt Laplace."""
 
     def __init__(self, alpha=1.0, prior="du_lieu"):
+        if prior not in ("du_lieu", "deu"):
+            raise ValueError(f"prior phải là 'du_lieu' hoặc 'deu', không phải {prior!r}")
         self.alpha = alpha      # hệ số làm mượt Laplace
         self.prior = prior      # "du_lieu": P(c) theo tỷ lệ train; "deu": mọi lớp như nhau
 
