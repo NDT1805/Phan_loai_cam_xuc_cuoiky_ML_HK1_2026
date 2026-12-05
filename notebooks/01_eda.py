@@ -1,14 +1,16 @@
 from pathlib import Path
+from collections import Counter
 import re
 import sys
+import unicodedata
 import pandas as pd
 import matplotlib.pyplot as plt
 
 # Thêm thư mục gốc vào danh sách tìm kiếm để import được src/
 GOC = Path(__file__).resolve().parent.parent
-sys.path.append(str(GOC))
+sys.path.insert(0, str(GOC))
 
-from src.du_lieu import doc_du_lieu, RESULTS, TEN_CAM_XUC, TEN_HANG_MUC
+from src.du_lieu import doc_du_lieu, RESULTS, TEN_CAM_XUC, TEN_HANG_MUC, KY_HIEU_UIT
 
 # Cho bảng in ra terminal không bị cắt hay xuống dòng
 pd.set_option("display.width", 200)
@@ -32,15 +34,17 @@ for ten, df in [("train", train), ("validation", val), ("test", test)]:
     so_rong = (df["sentence"].str.strip() == "").sum()
     print(f"{ten:<11}: {so_nan} ô trống, {so_rong} câu rỗng")
 
-# Các mã nhãn xuất hiện trong train
-print("Mã cảm xúc  :", sorted(train["sentiment"].unique().tolist()))
-print("Mã hạng mục phản hồi:", sorted(train["topic"].unique().tolist()))
+# Các mã nhãn xuất hiện ở cả 3 tập (mã lạ sẽ thành NaN khi đổi sang tên)
+for ten, df in [("train", train), ("validation", val), ("test", test)]:
+    ma_cam_xuc = sorted(df["sentiment"].unique().tolist())
+    ma_hang_muc = sorted(df["topic"].unique().tolist())
+    print(f"{ten:<11}: mã cảm xúc {ma_cam_xuc}, mã hạng mục {ma_hang_muc}")
 
 print("\n===== PHẦN 1 – BƯỚC 2: PHÂN BỐ NHÃN =====")
 cac_tap = {"train": train, "validation": val, "test": test}
 
 
-def bang_phan_bo(cot, ten_nhan, ten_cot_nhan):
+def bang_phan_bo(cac_tap,cot, ten_nhan, ten_cot_nhan):
     """Đếm số câu (n) và tỷ lệ (%) của từng nhãn ở cả 3 tập."""
     bang = {}
     for ten, df in cac_tap.items():
@@ -66,8 +70,8 @@ def ve_phan_bo(bang, tieu_de, ten_file):
     plt.close()
 
 
-phan_bo_cam_xuc = bang_phan_bo("sentiment", TEN_CAM_XUC, "cảm xúc")
-phan_bo_hang_muc = bang_phan_bo("topic", TEN_HANG_MUC, "hạng mục phản hồi")
+phan_bo_cam_xuc = bang_phan_bo(cac_tap,"sentiment", TEN_CAM_XUC, "cảm xúc")
+phan_bo_hang_muc = bang_phan_bo(cac_tap,"topic", TEN_HANG_MUC, "hạng mục phản hồi")
 print(phan_bo_cam_xuc, "\n")
 print(phan_bo_hang_muc)
 
@@ -146,3 +150,107 @@ ax.legend()
 plt.tight_layout()
 plt.savefig(THU_MUC_EDA / "hinh4_do_dai_cau.png", dpi=150)
 plt.close()
+
+print("\n===== PHẦN 1 – BƯỚC 5: CÂU TRÙNG VÀ RÒ RỈ DỮ LIỆU =====")
+
+
+def chuan_hoa_so_sanh(cau):
+    """Chỉ giữ các tiếng, bỏ dấu câu và khoảng trắng thừa, để tìm câu gần trùng."""
+    return " ".join(re.findall(r"\w+", cau))
+
+
+# Dòng lặp lại trong từng tập
+for ten, df in cac_tap.items():
+    so_dong_lap = df["sentence"].duplicated().sum()
+    print(f"{ten:<11}: {so_dong_lap} dòng lặp lại một câu đã có trong cùng tập")
+
+# Câu lặp trong train nhưng nhãn khác nhau (nhãn mâu thuẫn)
+nhom = train.groupby("sentence").agg(so_lan=("sentiment", "size"),
+                                     so_cam_xuc=("sentiment", "nunique"),
+                                     so_hang_muc=("topic", "nunique"))
+mau_thuan = nhom[(nhom["so_cam_xuc"] > 1) | (nhom["so_hang_muc"] > 1)]
+print(f"\nCâu lặp trong train có nhãn mâu thuẫn: {len(mau_thuan)}")
+for cau_lap in mau_thuan.index:
+    cac_nhan = train.loc[train["sentence"] == cau_lap, ["sentiment", "topic"]]
+    print("  -", cau_lap)
+    for _, dong in cac_nhan.iterrows():
+        print(f"      nhãn: {TEN_CAM_XUC[dong['sentiment']]}, {TEN_HANG_MUC[dong['topic']]}")
+
+# Rò rỉ dữ liệu: câu của validation/test đã có trong train
+cau_train = set(train["sentence"])
+cau_train_chuan = set(train["sentence"].map(chuan_hoa_so_sanh))
+print()
+for ten, df in [("validation", val), ("test", test)]:
+    giong_het = df["sentence"].isin(cau_train).sum()
+    gan_trung = df["sentence"].map(chuan_hoa_so_sanh).isin(cau_train_chuan).sum()
+    print(f"{ten:<11}: {giong_het} câu giống hệt train, "
+          f"{gan_trung} câu trùng train sau khi bỏ dấu câu ({gan_trung / len(df) * 100:.1f}%)")
+
+# Ví dụ câu test gần trùng train
+test_chuan = test["sentence"].map(chuan_hoa_so_sanh)
+vi_du = test[test_chuan.isin(cau_train_chuan)].head(3)
+print("Ví dụ câu test đã có trong train (sau khi bỏ dấu câu):")
+for cau_vd in vi_du["sentence"]:
+    print("  -", cau_vd)
+
+print("\n===== PHẦN 1 – BƯỚC 6: KÝ HIỆU ĐẶC BIỆT VÀ KIỂM CHỨNG XỬ LÝ CỦA UIT (TRAIN) =====")
+cau_train_list = train["sentence"]
+
+# Mã ẩn danh wzjwz + số (UIT thay cho tên người)
+moi_cau_ma = cau_train_list.map(lambda s: re.findall(r"wzjwz\d+", s))
+tat_ca_ma = [ma for ds in moi_cau_ma for ma in ds]
+print(f"Mã ẩn danh wzjwz: có trong {(moi_cau_ma.map(len) > 0).sum()} câu, "
+      f"{len(set(tat_ca_ma))} mã khác nhau, {len(tat_ca_ma)} lần xuất hiện")
+print("  5 mã gặp nhiều nhất:", Counter(tat_ca_ma).most_common(5))
+
+# Chữ UIT dùng thay biểu tượng cảm xúc
+dem_ky_hieu = Counter(t for s in cau_train_list for t in re.findall(r"\w+", s) if t in KY_HIEU_UIT)
+co_ky_hieu = cau_train_list.map(lambda s: any(t in KY_HIEU_UIT for t in re.findall(r"\w+", s)))
+print(f"Chữ thay biểu tượng cảm xúc: có trong {co_ky_hieu.sum()} câu")
+print("  ", dem_ky_hieu.most_common())
+
+# Kiểm chứng những gì UIT nói đã xử lý
+so_chu_hoa = (cau_train_list != cau_train_list.map(str.lower)).sum()
+so_khong_nfc = (~cau_train_list.map(lambda s: unicodedata.is_normalized("NFC", s))).sum()
+dau_cau_dinh = cau_train_list[cau_train_list.map(lambda s: re.search(r"\w[.,!?;]", s) is not None)]
+print(f"Câu có chữ in hoa: {so_chu_hoa}")
+print(f"Câu chưa chuẩn Unicode NFC: {so_khong_nfc}")
+print(f"Câu có dấu câu dính liền chữ: {len(dau_cau_dinh)}, ví dụ: {dau_cau_dinh.head(3).tolist()}")
+
+# Tiếng chỉ có 1 ký tự: ý, ở, ạ, chữ số (dễ bị bộ tách từ mặc định bỏ mất ở Phần 3)
+tieng_1_chu = Counter(t for s in cau_train_list for t in re.findall(r"\w+", s) if len(t) == 1)
+co_tieng_1_chu = cau_train_list.map(lambda s: any(len(t) == 1 for t in re.findall(r"\w+", s)))
+print(f"Câu có tiếng 1 ký tự: {co_tieng_1_chu.sum()}, gặp nhiều nhất: {tieng_1_chu.most_common(8)}")
+
+print("\n===== PHẦN 1 – BƯỚC 7: ĐỌC TẬN MẮT VÀ DANH SÁCH VIỆC CẦN LÀM SẠCH =====")
+# 3 câu ngẫu nhiên mỗi cảm xúc (random_state cố định: lần nào chạy cũng ra như nhau)
+for ma, ten_cx in TEN_CAM_XUC.items():
+    mau = train[train["sentiment"] == ma].sample(3, random_state=42)
+    print(f"[{ten_cx}]")
+    for _, dong in mau.iterrows():
+        print(f"  ({TEN_HANG_MUC[dong['topic']]}) {dong['sentence']}")
+
+# Câu rất ngắn và nhãn của chúng
+print("\nVí dụ câu 1-2 tiếng và nhãn:")
+for _, dong in train[so_tieng <= 2].sample(10, random_state=42).iterrows():
+    print(f"  {dong['sentence']:<22} -> {TEN_CAM_XUC[dong['sentiment']]}")
+
+# Những tiếng gặp nhiều nhất trong train
+dem_tieng_train = Counter(t for s in cau_train_list for t in re.findall(r"\w+", s))
+print("\n15 tiếng gặp nhiều nhất:", dem_tieng_train.most_common(15))
+so_cau_khong = cau_train_list.map(lambda s: "không" in re.findall(r"\w+", s)).sum()
+print(f"Số câu có tiếng 'không': {so_cau_khong} ({so_cau_khong / len(train) * 100:.1f}%)")
+
+# Tổng hợp danh sách việc cần làm sạch (đầu vào của Phần 2)
+danh_sach = [
+    f"1. Gộp {len(set(tat_ca_ma))} mã wzjwz khác nhau ({(moi_cau_ma.map(len) > 0).sum()} câu) về một ký hiệu chung 'wzjwz'.",
+    f"2. Giữ các chữ thay biểu tượng cảm xúc ({co_ky_hieu.sum()} câu), vì chúng mang cảm xúc.",
+    f"3. Giữ tiếng 1 ký tự ({co_tieng_1_chu.sum()} câu) và tiếng 'không' ({so_cau_khong} câu); không bỏ từ phổ biến.",
+    f"4. Bỏ khỏi train các dòng của {len(mau_thuan)} câu lặp có nhãn mâu thuẫn.",
+    f"5. Tách dấu câu dính liền chữ ({len(dau_cau_dinh)} câu trong train); câu mới nhập vào phải được đưa về dạng giống UIT: chữ thường, Unicode NFC, tách dấu câu, đổi biểu tượng cảm xúc thành chữ.",
+    "6. Không bỏ câu theo độ dài (Bước 4); ghi nhận câu rất ngắn là nguồn mơ hồ khi phân tích lỗi.",
+]
+print("\nDANH SÁCH VIỆC CẦN LÀM SẠCH:")
+for dong_ds in danh_sach:
+    print(" ", dong_ds)
+(THU_MUC_EDA / "danh_sach_lam_sach.txt").write_text("\n".join(danh_sach), encoding="utf-8")
