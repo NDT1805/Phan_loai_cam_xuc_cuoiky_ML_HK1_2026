@@ -17,7 +17,10 @@ def lam_sach_cau(cau):
 
     # Đổi biểu tượng thành chữ, giống cách UIT đã làm
     for bieu_tuong, chu in BIEU_TUONG_SANG_CHU.items():
-        cau = cau.replace(bieu_tuong, f" {chu} ")
+        mau = re.escape(bieu_tuong)
+        if bieu_tuong[-1].isalnum():          # :d, :p, :v, :3, <3, v.v
+            mau += r"(?!\w|[.,]\d)"           # không ăn vào chữ hoặc số đứng liền sau (":dạy", ":3.5")
+        cau = re.sub(mau, f" {chu} ", cau)
 
     # Gộp mọi mã ẩn danh tên người (wzjwz123) về một ký hiệu
     cau = re.sub(r"wzjwz\d+", "wzjwz", cau)

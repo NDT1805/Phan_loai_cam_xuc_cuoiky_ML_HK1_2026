@@ -21,6 +21,9 @@ vi_du_kiem_tra = [
     ("buổi nào cũng có thực hành, học lý thuyết", "buổi nào cũng có thực hành , học lý thuyết"),
     ("điểm trung bình 3.5 không cao", "điểm trung bình 3.5 không cao"),
     (cau_nfd, "thầy dạy hay"),
+    ("Nhận xét:dạy hay :D", "nhận xét doubledot dạy hay colonsmilesmile"),
+    ("góp ý:vui lòng, ưu điểm:phòng mát", "góp ý doubledot vui lòng , ưu điểm doubledot phòng mát"),
+    ("điểm:3.5, giờ học: 7:30", "điểm doubledot 3.5 , giờ học doubledot 7 doubledot 30"),
 ]
 for dau_vao, mong_doi in vi_du_kiem_tra:
     ket_qua = lam_sach_cau(dau_vao)
