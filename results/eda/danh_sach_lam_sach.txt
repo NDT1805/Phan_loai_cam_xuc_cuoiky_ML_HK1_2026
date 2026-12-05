@@ -1,5 +1,5 @@
 1. Gộp 233 mã wzjwz khác nhau (211 câu) về một ký hiệu chung 'wzjwz'.
-2. Giữ các chữ thay biểu tượng cảm xúc (194 câu), vì chúng mang cảm xúc.
+2. Giữ các chữ thay biểu tượng cảm xúc (85 câu), vì chúng mang cảm xúc; chữ thay dấu câu (doubledot, fraction...) cũng giữ nguyên.
 3. Giữ tiếng 1 ký tự (711 câu) và tiếng 'không' (1817 câu); không bỏ từ phổ biến.
 4. Bỏ khỏi train các dòng của 1 câu lặp có nhãn mâu thuẫn.
 5. Tách dấu câu dính liền chữ (8 câu trong train); câu mới nhập vào phải được đưa về dạng giống UIT: chữ thường, Unicode NFC, tách dấu câu, đổi biểu tượng cảm xúc thành chữ.

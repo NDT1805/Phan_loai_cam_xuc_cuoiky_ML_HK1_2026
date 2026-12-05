@@ -26,3 +26,6 @@ KY_HIEU_UIT = ["colonsmile", "colonsad", "colonsurprise", "colonlove", "colonsmi
                "coloncontemn", "colonbigsmile", "coloncc", "colonsmallsmile", "coloncolon",
                "colonlovelove", "colonhihi", "doubledot", "colonsadcolon",
                "colondoublesurprise", "vdotv", "dotdotdot", "fraction", "cshrap"]
+# Trong đó, các chữ thay cho dấu câu/ký hiệu (không mang cảm xúc)
+KY_HIEU_DAU_CAU = ["doubledot", "fraction", "vdotv", "dotdotdot", "cshrap"]
+BIEU_TUONG_CAM_XUC = [t for t in KY_HIEU_UIT if t not in KY_HIEU_DAU_CAU]

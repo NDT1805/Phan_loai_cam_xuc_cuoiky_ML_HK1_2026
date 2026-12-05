@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 GOC = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(GOC))
 
-from src.du_lieu import doc_du_lieu, RESULTS, TEN_CAM_XUC, TEN_HANG_MUC, KY_HIEU_UIT
+from src.du_lieu import doc_du_lieu, RESULTS, TEN_CAM_XUC, TEN_HANG_MUC, KY_HIEU_UIT, KY_HIEU_DAU_CAU, BIEU_TUONG_CAM_XUC
 
 # Cho bảng in ra terminal không bị cắt hay xuống dòng
 pd.set_option("display.width", 200)
@@ -44,7 +44,7 @@ print("\n===== PHẦN 1 – BƯỚC 2: PHÂN BỐ NHÃN =====")
 cac_tap = {"train": train, "validation": val, "test": test}
 
 
-def bang_phan_bo(cac_tap,cot, ten_nhan, ten_cot_nhan):
+def bang_phan_bo(cac_tap, cot, ten_nhan, ten_cot_nhan):
     """Đếm số câu (n) và tỷ lệ (%) của từng nhãn ở cả 3 tập."""
     bang = {}
     for ten, df in cac_tap.items():
@@ -70,8 +70,8 @@ def ve_phan_bo(bang, tieu_de, ten_file):
     plt.close()
 
 
-phan_bo_cam_xuc = bang_phan_bo(cac_tap,"sentiment", TEN_CAM_XUC, "cảm xúc")
-phan_bo_hang_muc = bang_phan_bo(cac_tap,"topic", TEN_HANG_MUC, "hạng mục phản hồi")
+phan_bo_cam_xuc = bang_phan_bo(cac_tap, "sentiment", TEN_CAM_XUC, "cảm xúc")
+phan_bo_hang_muc = bang_phan_bo(cac_tap, "topic", TEN_HANG_MUC, "hạng mục phản hồi")
 print(phan_bo_cam_xuc, "\n")
 print(phan_bo_hang_muc)
 
@@ -203,10 +203,12 @@ print(f"Mã ẩn danh wzjwz: có trong {(moi_cau_ma.map(len) > 0).sum()} câu, "
       f"{len(set(tat_ca_ma))} mã khác nhau, {len(tat_ca_ma)} lần xuất hiện")
 print("  5 mã gặp nhiều nhất:", Counter(tat_ca_ma).most_common(5))
 
-# Chữ UIT dùng thay biểu tượng cảm xúc
+# Chữ UIT dùng thay biểu tượng: tách biểu tượng cảm xúc thật và chữ thay dấu câu
 dem_ky_hieu = Counter(t for s in cau_train_list for t in re.findall(r"\w+", s) if t in KY_HIEU_UIT)
-co_ky_hieu = cau_train_list.map(lambda s: any(t in KY_HIEU_UIT for t in re.findall(r"\w+", s)))
-print(f"Chữ thay biểu tượng cảm xúc: có trong {co_ky_hieu.sum()} câu")
+so_lan_dau_cau = sum(v for k, v in dem_ky_hieu.items() if k in KY_HIEU_DAU_CAU)
+co_ky_hieu = cau_train_list.map(lambda s: any(t in BIEU_TUONG_CAM_XUC for t in re.findall(r"\w+", s)))
+print(f"Chữ UIT thay biểu tượng: {sum(dem_ky_hieu.values())} lần, trong đó {so_lan_dau_cau} lần thay dấu câu (doubledot, fraction...)")
+print(f"Biểu tượng cảm xúc thật: có trong {co_ky_hieu.sum()} câu")
 print("  ", dem_ky_hieu.most_common())
 
 # Kiểm chứng những gì UIT nói đã xử lý
@@ -244,7 +246,7 @@ print(f"Số câu có tiếng 'không': {so_cau_khong} ({so_cau_khong / len(trai
 # Tổng hợp danh sách việc cần làm sạch (đầu vào của Phần 2)
 danh_sach = [
     f"1. Gộp {len(set(tat_ca_ma))} mã wzjwz khác nhau ({(moi_cau_ma.map(len) > 0).sum()} câu) về một ký hiệu chung 'wzjwz'.",
-    f"2. Giữ các chữ thay biểu tượng cảm xúc ({co_ky_hieu.sum()} câu), vì chúng mang cảm xúc.",
+    f"2. Giữ các chữ thay biểu tượng cảm xúc ({co_ky_hieu.sum()} câu), vì chúng mang cảm xúc; chữ thay dấu câu (doubledot, fraction...) cũng giữ nguyên.",
     f"3. Giữ tiếng 1 ký tự ({co_tieng_1_chu.sum()} câu) và tiếng 'không' ({so_cau_khong} câu); không bỏ từ phổ biến.",
     f"4. Bỏ khỏi train các dòng của {len(mau_thuan)} câu lặp có nhãn mâu thuẫn.",
     f"5. Tách dấu câu dính liền chữ ({len(dau_cau_dinh)} câu trong train); câu mới nhập vào phải được đưa về dạng giống UIT: chữ thường, Unicode NFC, tách dấu câu, đổi biểu tượng cảm xúc thành chữ.",
