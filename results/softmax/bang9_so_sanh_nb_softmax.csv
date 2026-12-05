@@ -1,0 +1,5 @@
+﻿nhiệm vụ,mô hình,accuracy,macro_f1,F1 lớp yếu nhất
+cảm xúc,Naive Bayes (Phần 3),0.8762,0.7384,0.4242
+cảm xúc,Softmax tự viết,0.9046,0.7941,0.5342
+hạng mục,Naive Bayes (Phần 3),0.8206,0.6899,0.3429
+hạng mục,Softmax tự viết,0.8838,0.7709,0.4901
