@@ -128,16 +128,16 @@ print("Thư viện:", {k: round(v, 4) for k, v in danh_gia(val["sentiment"], doa
 print("\n===== PHẦN 4 – BƯỚC 5: ĐƯỜNG CONG LOSS =====")
 mh_hm, bd_hm, Xtr_hm, Xva_hm = huan_luyen_lai(tot_hm, "topic")
 for ten, mh in [("cảm xúc", mh_cx), ("hạng mục", mh_hm)]:
-    print(f"{ten:<9}: loss theo vòng", np.round(mh.lich_su_loss_, 3))
+    print(f"{ten:<9}: loss theo epoch", np.round(mh.lich_su_loss_, 3))
 
-# Hình 6: loss trên train sau mỗi vòng
+# Hình 6: loss trên train sau mỗi epoch
 fig, ax = plt.subplots(figsize=(8, 4.5))
 for ten, mh in [("Cảm xúc", mh_cx), ("Hạng mục phản hồi", mh_hm)]:
     ax.plot(range(len(mh.lich_su_loss_)), mh.lich_su_loss_, marker="o", label=ten)
 ax.set_xticks(range(0, len(mh_cx.lich_su_loss_), 2))
-ax.set_xlabel("Vòng (epoch); vòng 0 = trước khi học")
+ax.set_xlabel("Epoch (epoch 0 = trước khi học)")
 ax.set_ylabel("Loss trên train (cross-entropy + L2)")
-ax.set_title("Hình 6. Loss của Softmax tự viết qua các vòng học")
+ax.set_title("Hình 6. Loss của Softmax tự viết qua các epoch")
 ax.legend()
 plt.tight_layout()
 plt.savefig(THU_MUC_SM / "hinh6_duong_cong_loss.png", dpi=150)
