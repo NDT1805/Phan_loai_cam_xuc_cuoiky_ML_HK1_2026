@@ -1,0 +1,8 @@
+﻿loai,số câu,"% có 'nhưng', 'tuy'","% có từ chủ đề (đề thi, bài tập…)",% câu ≤ 3 tiếng,% có tiếng ngoài vocabulary,độ chắc chắn trung bình
+đoán đúng,2789,3.7,20.4,4.4,8.5,0.97
+tích cực -> tiêu cực,117,11.1,27.4,1.7,12.0,0.87
+tiêu cực -> tích cực,69,7.2,18.8,0.0,11.6,0.81
+trung tính -> tiêu cực,53,15.1,32.1,3.8,9.4,0.87
+trung tính -> tích cực,48,0.0,16.7,12.5,6.2,0.82
+tiêu cực -> trung tính,47,6.4,8.5,14.9,14.9,0.84
+tích cực -> trung tính,43,0.0,9.3,16.3,16.3,0.82

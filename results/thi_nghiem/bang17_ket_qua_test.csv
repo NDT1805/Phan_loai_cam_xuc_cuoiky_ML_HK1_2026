@@ -1,0 +1,7 @@
+﻿nhiệm vụ,mô hình,vai trò,accuracy validation,accuracy test,macro-F1 validation,macro-F1 test,khoảng tin cậy 95% test từ,đến,F1 lớp yếu nhất validation,F1 lớp yếu nhất test
+cảm xúc,Softmax,chính,0.9046,0.8809,0.7941,0.7403,0.7157,0.7642,0.5342,0.4087
+cảm xúc,SVM,đối chứng,0.9141,0.8923,0.7806,0.7328,0.7064,0.7576,0.4769,0.3656
+cảm xúc,Naive Bayes,đối chứng,0.8762,0.8522,0.7384,0.6832,0.658,0.7081,0.4242,0.2905
+hạng mục,Softmax,chính,0.8838,0.8636,0.7709,0.7439,0.7192,0.7674,0.4901,0.4545
+hạng mục,SVM,đối chứng,0.8692,0.8572,0.7679,0.7524,0.7291,0.7756,0.4945,0.461
+hạng mục,Naive Bayes,đối chứng,0.8206,0.8108,0.6899,0.6942,0.6687,0.7178,0.3429,0.3712

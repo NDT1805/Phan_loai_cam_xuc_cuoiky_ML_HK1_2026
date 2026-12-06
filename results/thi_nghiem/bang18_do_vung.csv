@@ -1,0 +1,7 @@
+﻿nhiệm vụ,mô hình,macro-F1 cả test,macro-F1 bỏ câu gần trùng,accuracy riêng câu gần trùng,chênh
+cảm xúc,Softmax,0.7403,0.7387,0.9787,-0.0016
+cảm xúc,SVM,0.7328,0.731,0.9787,-0.0018
+cảm xúc,Naive Bayes,0.6832,0.6809,0.9787,-0.0023
+hạng mục,Softmax,0.7439,0.7393,0.9787,-0.0046
+hạng mục,SVM,0.7524,0.7485,0.9787,-0.0039
+hạng mục,Naive Bayes,0.6942,0.6903,0.9574,-0.0039

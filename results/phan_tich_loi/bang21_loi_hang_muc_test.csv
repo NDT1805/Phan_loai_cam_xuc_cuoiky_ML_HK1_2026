@@ -1,0 +1,14 @@
+﻿loai,số câu,"% có 'nhưng', 'tuy'","% có từ chủ đề (đề thi, bài tập…)",% câu ≤ 3 tiếng,% có tiếng ngoài vocabulary,độ chắc chắn trung bình
+đoán đúng,2734,4.1,19.1,4.1,8.6,0.91
+chương trình đào tạo -> giảng viên,160,5.0,34.4,4.4,6.9,0.72
+giảng viên -> chương trình đào tạo,104,5.8,43.3,1.9,9.6,0.67
+khác -> giảng viên,60,0.0,6.7,31.7,15.0,0.73
+khác -> chương trình đào tạo,37,2.7,18.9,5.4,8.1,0.66
+chương trình đào tạo -> khác,22,0.0,0.0,9.1,13.6,0.58
+giảng viên -> khác,21,4.8,0.0,9.5,14.3,0.67
+cơ sở vật chất -> chương trình đào tạo,11,18.2,81.8,0.0,18.2,0.54
+cơ sở vật chất -> giảng viên,7,14.3,28.6,0.0,0.0,0.66
+giảng viên -> cơ sở vật chất,4,0.0,50.0,0.0,25.0,0.63
+chương trình đào tạo -> cơ sở vật chất,2,0.0,50.0,0.0,50.0,0.7
+cơ sở vật chất -> khác,2,0.0,0.0,0.0,50.0,0.59
+khác -> cơ sở vật chất,2,0.0,0.0,50.0,50.0,0.53

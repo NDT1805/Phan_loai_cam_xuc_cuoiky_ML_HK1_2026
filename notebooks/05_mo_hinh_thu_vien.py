@@ -23,7 +23,7 @@ from src.naive_bayes import NaiveBayesTuViet
 from src.softmax import SoftmaxTuViet
 from src.danh_gia import danh_gia
 
-# MLP và SVM dừng ở số vòng giới hạn (dừng sớm có chủ ý) -> bỏ qua cảnh báo "chưa hội tụ"
+# MLP chỉ chạy 20 vòng (bằng Softmax) nên thư viện báo "chưa hội tụ": cố ý -> bỏ qua cảnh báo này   
 warnings.filterwarnings("ignore", category=ConvergenceWarning)
 pd.set_option("display.width", 200)
 pd.set_option("display.max_columns", None)
@@ -158,7 +158,7 @@ ax.set_xlim(0, 1)
 ax.set_xlabel("macro-F1 trên validation")
 ax.set_ylabel("")
 ax.set_title("Hình 8. So sánh macro-F1 của 8 mô hình (validation)")
-ax.legend(["Cảm xúc", "Hạng mục phản hồi"], loc="lower right")
+ax.legend(["Cảm xúc", "Hạng mục phản hồi"], loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
 plt.tight_layout()
 plt.savefig(THU_MUC / "hinh8_so_sanh_8_mo_hinh.png", dpi=150)
 plt.close()
