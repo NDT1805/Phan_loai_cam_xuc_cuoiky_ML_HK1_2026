@@ -4,12 +4,12 @@ kNN,"k=15, cosine",0.0,0.8522,0.6741,0.8504,0.2889,0.883
 kNN,"k=45, cosine",0.0,0.8471,0.6598,0.8456,0.2558,0.878
 Cây quyết định,"lá >= 1 câu, cân bằng=False",1.0,0.8636,0.7261,0.877,0.4082,0.8931
 Cây quyết định,"lá >= 1 câu, cân bằng=True",0.9,0.8553,0.7169,0.8712,0.3864,0.893
-Cây quyết định,"lá >= 5 câu, cân bằng=False",0.7,0.8585,0.6677,0.8773,0.2393,0.8866
-Cây quyết định,"lá >= 5 câu, cân bằng=True",0.7,0.8238,0.698,0.8421,0.3777,0.8741
-Random Forest,"300 cây, cân bằng=False",2.0,0.8932,0.7342,0.9023,0.3838,0.9165
-Random Forest,"300 cây, cân bằng=True",2.4,0.8857,0.7407,0.8921,0.4182,0.9119
-AdaBoost,"300 cây sâu 1, cân bằng=True",6.1,0.7467,0.6357,0.7928,0.2654,0.849
-AdaBoost,"300 cây sâu 3, cân bằng=True",13.7,0.8528,0.7302,0.8838,0.403,0.9037
+Cây quyết định,"lá >= 5 câu, cân bằng=False",0.6,0.8585,0.6677,0.8773,0.2393,0.8866
+Cây quyết định,"lá >= 5 câu, cân bằng=True",0.6,0.8238,0.698,0.8421,0.3777,0.8741
+Random Forest,"300 cây, cân bằng=False",1.9,0.8932,0.7342,0.9023,0.3838,0.9165
+Random Forest,"300 cây, cân bằng=True",2.6,0.8857,0.7407,0.8921,0.4182,0.9119
+AdaBoost,"300 cây sâu 1, cân bằng=True",6.4,0.7467,0.6357,0.7928,0.2654,0.849
+AdaBoost,"300 cây sâu 3, cân bằng=True",14.4,0.8528,0.7302,0.8838,0.403,0.9037
 SVM tuyến tính,"hinge, C=0.1, cân bằng=False",0.0,0.8882,0.606,0.8948,0.0,0.9232
 SVM tuyến tính,"hinge, C=0.1, cân bằng=True",0.0,0.8895,0.7237,0.8989,0.3551,0.9172
 SVM tuyến tính,"hinge, C=0.5, cân bằng=False",0.1,0.9141,0.6876,0.9263,0.1975,0.9389
@@ -22,5 +22,5 @@ SVM tuyến tính,"squared_hinge, C=0.5, cân bằng=False",0.0,0.9154,0.7362,0.
 SVM tuyến tính,"squared_hinge, C=0.5, cân bằng=True",0.1,0.9116,0.7704,0.9245,0.4496,0.9371
 SVM tuyến tính,"squared_hinge, C=1.0, cân bằng=False",0.0,0.9135,0.7418,0.9249,0.3636,0.9368
 SVM tuyến tính,"squared_hinge, C=1.0, cân bằng=True",0.1,0.9141,0.7806,0.9268,0.4769,0.9381
-MLP,"100 nơ-ron logistic, SGD + momentum, 20 vòng",77.6,0.9059,0.7002,0.9143,0.2529,0.9335
-MLP,"100 nơ-ron relu, SGD + momentum, 20 vòng",75.2,0.9008,0.7574,0.9158,0.4308,0.9257
+MLP,"100 nơ-ron logistic, SGD + momentum, 20 vòng",95.2,0.9059,0.7002,0.9143,0.2529,0.9335
+MLP,"100 nơ-ron relu, SGD + momentum, 20 vòng",98.1,0.9008,0.7574,0.9158,0.4308,0.9257
