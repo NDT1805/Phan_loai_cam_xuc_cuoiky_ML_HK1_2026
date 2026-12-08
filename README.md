@@ -50,7 +50,7 @@ python notebooks/02_lam_sach.py
 python notebooks/03_naive_bayes.py
 python notebooks/04_softmax.py
 python notebooks/05_mo_hinh_thu_vien.py
-python notebooks/06_thi_nghiem.py
+python notebooks/06_kiem_tra.py
 python notebooks/07_phan_tich_loi.py
 ```
 
