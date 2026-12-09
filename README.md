@@ -19,7 +19,7 @@ Bộ dữ liệu **UIT-VSFC** (Vietnamese Students' Feedback Corpus), 16.175 câ
 - Hugging Face: https://huggingface.co/datasets/uitnlp/vietnamese_students_feedback
 - Bài báo gốc: K. V. Nguyen và cộng sự, "UIT-VSFC: Vietnamese Students' Feedback Corpus for Sentiment Analysis", KSE 2018.
 
-Dữ liệu thuộc về nhóm tác giả UIT và chỉ được dùng cho mục đích học tập, nghiên cứu.
+Dữ liệu thuộc về nhóm tác giả UIT và nhóm chỉ được dùng cho mục đích học tập, nghiên cứu.
 
 ## Cấu trúc thư mục
 
