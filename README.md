@@ -68,9 +68,9 @@ Gõ một câu phản hồi, ví dụ `Thầy dạy rất nhiệt tình và dễ
 
 | Nhiệm vụ | Mô hình | Accuracy | Macro-F1 |
 |---|---|---|---|
-| Cảm xúc | Softmax (tự cài đặt) | 0,881 | 0,740 |
+| Cảm xúc | Softmax ( nhóm xây dựng) | 0,881 | 0,740 |
 | Cảm xúc | SVM | 0,892 | 0,733 |
 | Cảm xúc | Naive Bayes (tự cài đặt) | 0,852 | 0,683 |
-| Hạng mục | Softmax (tự cài đặt) | 0,864 | 0,744 |
+| Hạng mục | Softmax (nhóm xây dựng) | 0,864 | 0,744 |
 | Hạng mục | SVM | 0,857 | 0,752 |
 | Hạng mục | Naive Bayes (tự cài đặt) | 0,811 | 0,694 |
