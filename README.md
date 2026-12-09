@@ -26,7 +26,7 @@ Dữ liệu thuộc về nhóm tác giả UIT và chỉ được dùng cho mục
 ```
 Data/        Raw (dữ liệu gốc, không chỉnh sửa) và Processed (sau khi làm sạch)
 src/         Hàm dùng chung: đọc dữ liệu, làm sạch, biểu diễn, Naive Bayes, Softmax, ứng dụng
-notebooks/   Các bước 01 → 07 của đồ án
+notebooks/   Các bước thực hiện của đồ án của đồ án
 results/     Bảng và hình kết quả
 models/      Mô hình đã huấn luyện (cam_xuc.pkl, hang_muc.pkl)
 demo.py      Chương trình minh họa
